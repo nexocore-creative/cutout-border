@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cutoutborder – Uneven Cut-Out Borders for Images</title>
+<meta name="description" content="Add an uneven, hand-cut paper border to a transparent PNG. Runs entirely in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<main>
+  <header>
+    <h1><a href="./">cutout<span>border</span></a></h1>
+    <p class="tagline">Add a hand-cut paper border to your image. Free and private.</p>
+  </header>
+
+  <section class="tool" aria-label="Cut-out border maker">
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="image/png,image/webp,image/*">
+      <strong>Drop an image here</strong>
+      <span class="primary">Choose image</span>
+      <small>or paste with Ctrl+V · a PNG with a transparent background works best</small>
+    </label>
+    <p id="notice" class="status" role="alert"></p>
+
+    <form id="editor" hidden>
+      <div class="stage"><canvas id="preview" role="img" aria-label="Preview with border"></canvas></div>
+
+      <div class="grid">
+        <label class="field"><span>Thickness <output id="thicknessOut"></output></span>
+          <input id="thickness" type="range" min="12" max="150" value="48">
+        </label>
+        <label class="field"><span>Unevenness <output id="unevenOut"></output></span>
+          <input id="uneven" type="range" min="0" max="40" value="17">
+        </label>
+        <label class="field"><span>Cut size <output id="cutOut"></output></span>
+          <input id="cut" type="range" min="30" max="300" step="5" value="140">
+        </label>
+        <label class="field"><span>Grain <output id="grainOut"></output></span>
+          <input id="grain" type="range" min="0" max="100" value="0">
+        </label>
+        <label class="field"><span>Border colour</span>
+          <input id="color" type="color" value="#ffffff">
+        </label>
+        <div class="field"><span>Cut shape</span>
+          <button type="button" id="shuffle" class="ghost">Shuffle</button>
+        </div>
+      </div>
+
+      <div class="bar">
+        <span id="info" class="status" aria-live="polite"></span>
+        <div class="actions">
+          <button type="button" id="reset" class="ghost">Reset</button>
+          <button type="button" id="another" class="ghost">Use another image</button>
+          <button type="submit" id="go" class="primary">Download PNG</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="notes">
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Add an image</strong> by dropping, choosing or pasting it. The border follows the shape of a transparent PNG.</li>
+      <li><strong>Shape the cut</strong> with thickness, unevenness and cut size. Shuffle makes a new random cut.</li>
+      <li><strong>Style it</strong> with a border colour and an optional worn-print grain.</li>
+      <li><strong>Download</strong> a PNG with a transparent background. It grows slightly if the border needs more room.</li>
+      <li>Everything runs in your browser. Your image is never uploaded.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="https://github.com/nexocore-creative" rel="noopener">Source on GitHub</a> · More tools: <a href="https://nexocore-creative.github.io/capmytxt/">capmytxt</a> · <a href="https://nexocore-creative.github.io/split-image/">split image</a> · <a href="https://nexocore-creative.github.io/scroll-text/">scroll text</a> · <a href="https://nexocore-creative.github.io/compress-gif/">compress gif</a>
+  </footer>
+</main>
+
+<script src="border.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
